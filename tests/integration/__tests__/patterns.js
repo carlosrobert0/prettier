@@ -1,3 +1,8 @@
+import path from "node:path";
+import createEsmUtils from "esm-utils";
+
+const { __dirname } = createEsmUtils(import.meta);
+
 describe("multiple patterns", () => {
   runCli("cli/patterns", [
     "directory/**/*.js",
@@ -38,6 +43,24 @@ describe("multiple patterns by with ignore pattern, doesn't ignore node_modules 
     "!directory/**",
     "-l",
     "--with-node-modules",
+  ]).test({
+    status: 1,
+  });
+});
+
+describe("absolute ignore pattern with `..` segments", () => {
+  const base = path.join(__dirname, "../cli/patterns");
+  runCli("cli/patterns", [
+    `${base}/directory/../**/*.js`,
+    `!${base}/directory/../other-directory/file.js`,
+    "-l",
+  ]).test({
+    status: 1,
+  });
+  runCli("cli/patterns", [
+    `${base}/**/*.js`,
+    `!${base}/directory/../other-directory/**`,
+    "-l",
   ]).test({
     status: 1,
   });

@@ -103,7 +103,14 @@ async function* expandPatternsInternal(context) {
       }
     } else if (pattern[0] === "!") {
       // convert negative patterns to `ignore` entries
-      globOptions.ignore.push(fixWindowsSlashes(pattern.slice(1)));
+      const ignorePattern = pattern.slice(1);
+      globOptions.ignore.push(
+        // `fast-glob` matches absolute negative patterns against resolved paths,
+        // so `.` and `..` segments in them have to be resolved too
+        path.isAbsolute(ignorePattern)
+          ? path.posix.normalize(fixWindowsSlashes(ignorePattern))
+          : fixWindowsSlashes(ignorePattern),
+      );
     } else {
       entries.push({
         type: "glob",

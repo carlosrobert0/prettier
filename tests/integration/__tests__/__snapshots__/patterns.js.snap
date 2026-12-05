@@ -1,5 +1,28 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`absolute ignore pattern with \`..\` segments  1`] = `
+{
+  "stderr": "",
+  "stdout": "directory/file.js
+directory/nested-directory/nested-directory-file.js
+other-directory/nested-directory/nested-directory-file.js
+other-regular-modules.js
+regular-module.js",
+  "write": [],
+}
+`;
+
+exports[`absolute ignore pattern with \`..\` segments  2`] = `
+{
+  "stderr": "",
+  "stdout": "directory/file.js
+directory/nested-directory/nested-directory-file.js
+other-regular-modules.js
+regular-module.js",
+  "write": [],
+}
+`;
+
 exports[`multiple patterns  1`] = `
 {
   "stderr": "",
